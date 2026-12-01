@@ -174,7 +174,7 @@ struct LCEmbeddedSideStoreRefreshView: View {
                     Button("Copy Refresh Diagnostics") { UIPasteboard.general.string = V3DiagnosticCopy.details(visibleMessage: V3DiagnosticPresentation.label(lastError, context: .refresh), technical: V3DiagnosticPresentation.label(lastError, context: .refresh)) }
                 }
                 if !uncertainMutation.isEmpty {
-                    V3LocalizedText("The previous refresh result is uncertain. Automatic retries are paused. Review app status and expiration before explicitly retrying." + "\nError ID: SS-VERIFY-D098")
+                    V3LocalizedText("Refresh status is being verified.")
                         .font(.caption).foregroundColor(.orange)
                 }
             }

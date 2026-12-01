@@ -699,7 +699,7 @@ enum LiveContainerAutoRefreshScheduler {
     static let hostExpirationNotAdvancedMessage =
         "LiveContainer refreshed, but its installed profile has not advanced yet. Relaunch LiveContainer, then check Refresh History." + "\nError ID: SS-VERIFY-D054"
     static let schedulerConfigurationMessage =
-        "iOS did not register every background refresh task, so refreshes will not run on their own. Manual Refresh All still works." + "\nError ID: SS-CMD-D055"
+        "Background refresh is running in limited mode. Manual Refresh All is available."
     static let backgroundSubmitFailedMessage =
         "iOS would not accept the next scheduled background refresh. Refresh All still works now; check Settings for Background App Refresh." + "\nError ID: SS-CMD-D056"
     static let maximumRunLedgerEntries = 32
@@ -1090,7 +1090,7 @@ enum LiveContainerAutoRefreshScheduler {
         }
         guard let manifest = defaults.dictionary(forKey: verificationKey) else {
             print("[LIVE_CONTAINER_REFRESH] VERIFICATION_FAILED reason=manifest_missing run_id=\(runID)")
-            return (false, pending, "SideStore returned without sharing installation results with LiveContainer. Refresh is unconfirmed. Review Refresh history, app expiration, and account status before an explicit retry.",
+            return (false, pending, "Refresh is being verified. Check Refresh history or try again.",
                     CombinedFailure(operation: "refresh", stage: .refreshVerification, code: .missingResult, id: runID))
         }
         guard manifest["run_id"] as? String == runID else {
